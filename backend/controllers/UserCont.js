@@ -45,3 +45,24 @@ exports.signup = async (req, res) => {
         res.status(500).json({ message: { error: error.message } });
     }
 };
+
+exports.forgotPassword = async (req, res) => {
+    try {
+        const { email } = req.body;
+        if (!email) {
+            return res.status(400).json({ message: 'Please enter your email' });
+        }
+
+        const user = await User.findOne({ email });
+        if (!user) {
+            return res.status(404).json({ message: 'No account found with this email' });
+        }
+
+        // NOTE: this only confirms the account exists so the UI can move to the
+        // reset screen. It does not send an email yet - wire up nodemailer with a
+        // signed, short-lived token before this goes anywhere real.
+        res.status(200).json({ message: 'User found' });
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};

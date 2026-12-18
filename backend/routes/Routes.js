@@ -1,12 +1,16 @@
 const express = require('express');
 const router = express.Router();
-const { login, signup } = require('../controllers/UserCont');
+const { login, signup, forgotPassword } = require('../controllers/UserCont');
+const { createMessage } = require('../controllers/ContactCont');
 const { authenticate } = require("../middlewares/auth");
 const { createRoadmap, getRoadmaps, getRoadmapById, updateRoadmap, updateRoadmapFromQuiz, deleteRoadmap } = require('../controllers/RoadmapCont');
 const { generateQuiz, submitQuiz, getAttempt, getUserAttempts } = require('../controllers/QuizCont');
 
 router.post('/login', login);
 router.post('/signup', signup);
+router.post('/forgot-password', forgotPassword);
+
+router.post('/contact', createMessage);
 
 router.post("/roadmaps", authenticate, createRoadmap);
 router.get("/roadmaps", authenticate, getRoadmaps);
